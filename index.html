@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ink Vibes - Services</title>
+
+<style>
+.iv-wrap{max-width:920px;margin:0 auto;padding:10px 6px;font-family:Arial,sans-serif}
+.iv-row{
+  display:flex;gap:16px;align-items:flex-start;margin:22px 0;
+  opacity:0;
+  transform: translateY(10px);
+  animation: ivIn .55s ease forwards;
+}
+.iv-row:nth-child(1){animation-delay:.05s}
+.iv-row:nth-child(2){animation-delay:.14s}
+.iv-row:nth-child(3){animation-delay:.23s}
+.iv-row:nth-child(4){animation-delay:.32s}
+@keyframes ivIn{to{opacity:1;transform:translateY(0)}}
+
+.iv-icon{
+  width:78px;height:78px;border-radius:20px;
+  background: linear-gradient(180deg,#050507,#11111a);
+  display:flex;align-items:center;justify-content:center;flex:0 0 78px;
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow: 0 18px 45px rgba(0,0,0,.28);
+  position:relative;
+  overflow:hidden;
+  animation: ivFloat 2.8s ease-in-out infinite, ivGlow 3.6s ease-in-out infinite;
+  will-change: transform, filter;
+}
+.iv-row:nth-child(2) .iv-icon{animation-duration:3.1s, 4.2s}
+.iv-row:nth-child(3) .iv-icon{animation-duration:2.6s, 3.8s}
+.iv-row:nth-child(4) .iv-icon{animation-duration:3.3s, 4.4s}
+
+@keyframes ivFloat{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+@keyframes ivGlow{
+  0%{filter:drop-shadow(0 0 0 rgba(255,255,255,0))}
+  50%{filter:drop-shadow(0 0 12px rgba(255,255,255,.22))}
+  100%{filter:drop-shadow(0 0 0 rgba(255,255,255,0))}
+}
+
+.iv-icon::before{
+  content:"";
+  position:absolute;
+  top:-40%;
+  left:-70%;
+  width:55%;
+  height:180%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,.14), transparent);
+  transform: rotate(20deg);
+  animation: ivShine 5.5s linear infinite;
+  pointer-events:none;
+}
+@keyframes ivShine{0%{left:-70%}60%{left:140%}100%{left:140%}}
+
+.iv-icon::after{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  border-radius:22px;
+  background: radial-gradient(60% 60% at 30% 25%, rgba(255,255,255,.08), transparent 60%);
+  pointer-events:none;
+}
+
+@media (hover:hover){
+  .iv-row:hover .iv-icon{
+    transform: translateY(-7px) scale(1.04);
+    box-shadow: 0 0 18px rgba(255,255,255,.18), 0 22px 55px rgba(0,0,0,.35);
+  }
+}
+
+.iv-divider{
+  width:1px;
+  align-self:stretch;
+  background: linear-gradient(180deg, transparent, rgba(0,0,0,.12), transparent);
+  margin:2px 0;
+  flex:0 0 1px;
+}
+
+.iv-title{font-weight:900;letter-spacing:.8px;text-transform:uppercase;margin:0 0 6px;font-size:18px}
+.iv-text{margin:0;color:#222;line-height:1.65;font-size:14px}
+
+.iv-icon svg{width:52px;height:52px;position:relative;z-index:1}
+.iv-stroke{stroke:#fff;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:.96}
+
+@media(max-width:600px){
+  .iv-icon{width:64px;height:64px;flex-basis:64px;border-radius:18px}
+  .iv-icon svg{width:44px;height:44px}
+  .iv-title{font-size:16px}
+  .iv-text{font-size:13.5px}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .iv-icon, .iv-icon::before, .iv-row{animation:none !important}
+  .iv-row{opacity:1;transform:none}
+}
+</style>
+</head>
+
+<body>
+<div class="iv-wrap">
+
+  <!-- 1) TATUOINNIT -->
+  <div class="iv-row">
+    <div class="iv-icon" aria-hidden="true">
+      <svg viewBox="0 0 100 100" fill="none">
+        <rect x="52" y="18" width="14" height="44" rx="7" class="iv-stroke"/>
+        <rect x="55" y="60" width="8" height="10" rx="3" class="iv-stroke"/>
+        <line x1="59" y1="70" x2="59" y2="78" class="iv-stroke"/>
+        <line x1="34" y1="80" x2="74" y2="80"
+              stroke="white" stroke-width="2.6" stroke-linecap="round"
+              stroke-dasharray="40" stroke-dashoffset="40">
+          <animate attributeName="stroke-dashoffset" from="40" to="0" dur="0.9s" repeatCount="indefinite"/>
+        </line>
+      </svg>
+    </div>
+
+    <div class="iv-divider" aria-hidden="true"></div>
+
+    <div>
+      <div class="iv-title">TATUOINNIT</div>
+      <p class="iv-text">
+        Tarjoamme korkealaatuisia tatuointeja,
+        kuten mustavalkoisia, värillisia, peittotatuointeja, Chicano-tyylisiä,
+        realistisia, muottokuva-tatuointeja ja monia muita... Tärkein prioriteettimme on hygienia; kaikki välineet ovat sterilejä,
+        ja käytämme korkealaatuisia vegaanituotteita. Varmistamme turvallisuuden käyttämällä kertakäyttöisia
+        neuloja, hanskoja, tuolisuojia, partakoneita ja musteasetuksia.
+      </p>
+    </div>
+  </div>
+
+  <!-- 2) MUKAUTETTU PIIRUSTUS -->
+  <div class="iv-row">
+    <div class="iv-icon" aria-hidden="true">
+      <svg viewBox="0 0 100 100" fill="none">
+        <path d="M28 72 L68 32" class="iv-stroke"/>
+        <path d="M66 30 L78 42" class="iv-stroke"/>
+        <path d="M22 78 L30 74 L26 70 Z" class="iv-stroke"/>
+        <path d="M30 84 C44 76, 56 92, 72 80"
+              stroke="white" stroke-width="2.6" stroke-linecap="round"
+              stroke-dasharray="60" stroke-dashoffset="60">
+          <animate attributeName="stroke-dashoffset" from="60" to="0" dur="1.1s" repeatCount="indefinite"/>
+        </path>
+      </svg>
+    </div>
+
+    <div class="iv-divider" aria-hidden="true"></div>
+
+    <div>
+      <div class="iv-title">MUKAUTETTU PIIRUSTUS</div>
+      <p class="iv-text">
+        Tarjoamme huipputason räätälöityjä piirustuksia. Voit kuvitella ideasi, ja me herätämme sen henkiin juuri sinua
+        varten. Jokainen suunnitelma on ainutlaatuinen ja räätälöity henkilökohtaisiin toiveisiisi.
+      </p>
+    </div>
+  </div>
+
+  <!-- 3) TATUOINTISUUNNITTELU (UPDATED: computer + skull tattoo on screen) -->
+  <div class="iv-row">
+    <div class="iv-icon" aria-hidden="true">
+      <svg viewBox="0 0 100 100" fill="none">
+        <!-- monitor -->
+        <rect x="16" y="24" width="68" height="42" rx="10" class="iv-stroke"/>
+        <path d="M24 32 H76" class="iv-stroke" opacity=".55"/>
+        <!-- stand -->
+        <path d="M46 68 H54" class="iv-stroke"/>
+        <path d="M50 66 V76" class="iv-stroke"/>
+        <path d="M36 78 H64" class="iv-stroke"/>
+
+        <!-- skull (animated draw) -->
+        <g>
+          <!-- head outline -->
+          <path d="M38 44
+                   C38 38 44 34 50 34
+                   C56 34 62 38 62 44
+                   C62 50 60 54 57 56
+                   L57 60
+                   C57 64 54 66 50 66
+                   C46 66 43 64 43 60
+                   L43 56
+                   C40 54 38 50 38 44 Z"
+                stroke="white" stroke-width="2.6" fill="none"
+                stroke-linecap="round" stroke-linejoin="round"
+                stroke-dasharray="220" stroke-dashoffset="220">
+            <animate attributeName="stroke-dashoffset" from="220" to="0" dur="1.25s" repeatCount="indefinite"/>
+          </path>
+
+          <!-- eyes -->
+          <path d="M44 48 C44 46 46 44 48 44 C50 44 50 48 48 50 C46 52 44 50 44 48 Z"
+                stroke="white" stroke-width="2.2" fill="none"
+                stroke-linecap="round" stroke-linejoin="round"
+                stroke-dasharray="60" stroke-dashoffset="60">
+            <animate attributeName="stroke-dashoffset" from="60" to="0" dur="1.25s" repeatCount="indefinite"/>
+          </path>
+          <path d="M52 44 C54 44 56 46 56 48 C56 50 54 52 52 50 C50 48 50 44 52 44 Z"
+                stroke="white" stroke-width="2.2" fill="none"
+                stroke-linecap="round" stroke-linejoin="round"
+                stroke-dasharray="60" stroke-dashoffset="60">
+            <animate attributeName="stroke-dashoffset" from="60" to="0" dur="1.25s" repeatCount="indefinite"/>
+          </path>
+
+          <!-- nose -->
+          <path d="M50 52 L48 56 L52 56 Z"
+                stroke="white" stroke-width="2.2" fill="none"
+                stroke-linecap="round" stroke-linejoin="round"
+                stroke-dasharray="30" stroke-dashoffset="30">
+            <animate attributeName="stroke-dashoffset" from="30" to="0" dur="1.25s" repeatCount="indefinite"/>
+          </path>
+
+          <!-- teeth -->
+          <path d="M45 60 H55" stroke="white" stroke-width="2.2" stroke-linecap="round"
+                stroke-dasharray="40" stroke-dashoffset="40">
+            <animate attributeName="stroke-dashoffset" from="40" to="0" dur="1.25s" repeatCount="indefinite"/>
+          </path>
+          <path d="M47 60 V64 M50 60 V64 M53 60 V64"
+                stroke="white" stroke-width="2.0" stroke-linecap="round" opacity=".85"/>
+        </g>
+
+        <!-- stencil dots -->
+        <g opacity=".4">
+          <circle cx="30" cy="44" r="1.6" fill="white">
+            <animate attributeName="opacity" values=".12;.7;.12" dur="1.6s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="70" cy="46" r="1.6" fill="white">
+            <animate attributeName="opacity" values=".12;.7;.12" dur="1.6s" begin=".25s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="34" cy="60" r="1.6" fill="white">
+            <animate attributeName="opacity" values=".12;.7;.12" dur="1.6s" begin=".5s" repeatCount="indefinite"/>
+          </circle>
+        </g>
+
+        <!-- scan line -->
+        <line x1="20" y1="36" x2="80" y2="36" stroke="white" stroke-width="2" opacity=".18">
+          <animate attributeName="y1" values="36;62;36" dur="1.7s" repeatCount="indefinite"/>
+          <animate attributeName="y2" values="36;62;36" dur="1.7s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values=".12;.42;.12" dur="1.7s" repeatCount="indefinite"/>
+        </line>
+      </svg>
+    </div>
+
+    <div class="iv-divider" aria-hidden="true"></div>
+
+    <div>
+      <div class="iv-title">TATUOINTISUUNNITTELU</div>
+      <p class="iv-text">
+        Suunnittelemme tatuoinnin, joka alkaa pelkästään ideasta.
+        Ammattilaisartistimme ottavat näkemyksesi ja muuntavat sen kauniisti toteutetuksi mestariteokseksi.
+        Unelmasi, meidän mestaruutemme - yhdessä, tehdään siita taideteos, joka kestäa koko elämän.
+      </p>
+    </div>
+  </div>
+
+  <!-- 4) TATUOINTIEN PEITTÄMINEN (UPDATED: squeeze ink bottle like your icon + INK + top splash) -->
+  <div class="iv-row">
+    <div class="iv-icon" aria-hidden="true">
+      <svg viewBox="0 0 100 100" fill="none">
+        <!-- nozzle tip -->
+        <path d="M46 10 H54 L56 22 H44 Z" class="iv-stroke"/>
+        <!-- collar -->
+        <rect x="40" y="22" width="20" height="16" rx="3" class="iv-stroke"/>
+        <!-- grip ring -->
+        <path d="M34 38 H66" class="iv-stroke"/>
+        <!-- drips on ring -->
+        <path d="M42 38 V48 M50 38 V50 M58 38 V48" class="iv-stroke"/>
+
+        <!-- bottle body (rounded) -->
+        <path d="M30 58
+                 C30 46 38 42 50 42
+                 C62 42 70 46 70 58
+                 V78
+                 C70 90 62 94 50 94
+                 C38 94 30 90 30 78 Z"
+              class="iv-stroke"/>
+
+        <!-- label lines -->
+        <path d="M38 62 H62" class="iv-stroke"/>
+        <path d="M38 86 H62" class="iv-stroke"/>
+
+        <!-- center drop icon -->
+        <path d="M50 66
+                 C46 72 44 74 44 78
+                 C44 83 47.5 86 50 86
+                 C52.5 86 56 83 56 78
+                 C56 74 54 72 50 66 Z"
+              class="iv-stroke"/>
+
+        <!-- INK text -->
+        <text x="50" y="58" fill="white" font-size="10.5" font-weight="900"
+              text-anchor="middle" font-family="Arial, sans-serif" letter-spacing="1.1">INK</text>
+
+        <!-- tiny ink splash from top (near nozzle) -->
+        <g fill="white">
+          <!-- short spurt line -->
+          <path d="M50 26 C49 30 52 32 50 36" stroke="white" stroke-width="3"
+                stroke-linecap="round" stroke-dasharray="18" stroke-dashoffset="18" opacity=".9">
+            <animate attributeName="stroke-dashoffset" from="18" to="0" dur="1.1s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values=".15;.9;.15" dur="1.1s" repeatCount="indefinite"/>
+          </path>
+
+          <!-- droplets -->
+          <circle cx="44" cy="32" r="2.0" opacity="0">
+            <animate attributeName="opacity" values="0;1;0" dur="1.1s" repeatCount="indefinite"/>
+            <animateTransform attributeName="transform" type="translate"
+                              values="0 0;-2 -6;0 0" dur="1.1s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="56" cy="33" r="2.0" opacity="0">
+            <animate attributeName="opacity" values="0;1;0" dur="1.1s" begin=".12s" repeatCount="indefinite"/>
+            <animateTransform attributeName="transform" type="translate"
+                              values="0 0;2 -7;0 0" dur="1.1s" begin=".12s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="50" cy="36" r="1.7" opacity="0">
+            <animate attributeName="opacity" values="0;1;0" dur="1.1s" begin=".22s" repeatCount="indefinite"/>
+            <animateTransform attributeName="transform" type="translate"
+                              values="0 0;0 -8;0 0" dur="1.1s" begin=".22s" repeatCount="indefinite"/>
+          </circle>
+        </g>
+      </svg>
+    </div>
+
+    <div class="iv-divider" aria-hidden="true"></div>
+
+    <div>
+      <div class="iv-title">TATUOINTIEN PEITTÄMINEN</div>
+      <p class="iv-text">
+        Onko sinulla vanhoja tatuointeja, jotka eivät enää heijasta tyyliäsi? Peittotatuointi on ihanteellinen ratkaisu. Tämä
+        prosessi sisältää tummempien tai kirkkaampien värien strategisen kerrostamisen nykyisen tatuointisi päälle,
+        jolloin se peitetään tehokkaasti. Tällä tekniikalla vanha tatuointisi ei ole enää näkyvissä, ja voit esitellä uden
+        suunnittelun, joka todella resonoi kanssasi.
+      </p>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
